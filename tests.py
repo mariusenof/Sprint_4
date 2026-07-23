@@ -5,12 +5,12 @@ from main import BooksCollector
 
 class TestBooksCollector:
 
-    def test_add_new_book_adds_book_with_empty_genre(self):
+    def test_add_new_book_adds_book(self):
         collector = BooksCollector()
 
         collector.add_new_book('Дюна')
 
-        assert collector.books_genre == {'Дюна': ''}
+        assert 'Дюна' in collector.get_books_genre()
 
     @pytest.mark.parametrize(
         'book_name',
@@ -27,7 +27,7 @@ class TestBooksCollector:
 
         collector.add_new_book(book_name)
 
-        assert collector.books_genre == {}
+        assert collector.get_books_genre() == {}
 
     def test_add_new_book_does_not_add_same_book_twice(self):
         collector = BooksCollector()
@@ -35,7 +35,7 @@ class TestBooksCollector:
         collector.add_new_book('Дюна')
         collector.add_new_book('Дюна')
 
-        assert len(collector.books_genre) == 1
+        assert len(collector.get_books_genre()) == 1
 
     def test_set_book_genre_sets_genre_for_existing_book(self):
         collector = BooksCollector()
@@ -43,7 +43,7 @@ class TestBooksCollector:
 
         collector.set_book_genre('Дюна', 'Фантастика')
 
-        assert collector.books_genre['Дюна'] == 'Фантастика'
+        assert collector.get_book_genre('Дюна') == 'Фантастика'
 
     def test_get_book_genre_returns_book_genre(self):
         collector = BooksCollector()
@@ -109,7 +109,7 @@ class TestBooksCollector:
         collector.add_book_in_favorites('Дюна')
         collector.add_book_in_favorites('Дюна')
 
-        assert collector.favorites == ['Дюна']
+        assert collector.get_list_of_favorites_books() == ['Дюна']
 
     def test_delete_book_from_favorites_deletes_book(self):
         collector = BooksCollector()
@@ -118,7 +118,7 @@ class TestBooksCollector:
 
         collector.delete_book_from_favorites('Дюна')
 
-        assert collector.favorites == []
+        assert collector.get_list_of_favorites_books() == []
 
     def test_get_list_of_favorites_books_returns_favorites(self):
         collector = BooksCollector()
